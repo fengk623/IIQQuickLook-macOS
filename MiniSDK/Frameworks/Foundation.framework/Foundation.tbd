@@ -5,5 +5,5 @@ install-name:    '/System/Library/Frameworks/Foundation.framework/Versions/C/Fou
 exports:
   - targets:         [ arm64-macos ]
     symbols:         [ _NSExtensionMain ]
-    objc-classes:    [ NSObject, NSString, NSURL, NSData, NSMutableData, NSError, NSAutoreleasePool ]
+    objc-classes:    [ NSObject, NSString, NSURL, NSData, NSMutableData, NSError, NSAutoreleasePool, NSBundle ]
 ...

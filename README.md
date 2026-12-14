@@ -59,28 +59,25 @@ This patch is designed for **all Phase One `.IIQ` files** (`.iiq` / `.IIQ`):
 
 ## Installation
 
-### Option 1: Prebuilt release (fastest)
+### Option 1: One-line install (fastest, no Gatekeeper prompt)
 
-1. Download `IIQQuickLook-macOS-arm64.zip` from [Releases](https://github.com/fengk623/IIQQuickLook-macOS/releases) and unzip it.
-2. Move `IIQQuickLook.app` into `/Applications/`.
-3. Because the app is ad-hoc signed (no paid Apple Developer certificate), clear the quarantine attribute and register both extensions once in Terminal:
+Paste this into Terminal — it downloads the latest release, moves `IIQQuickLook.app` to `/Applications/`, registers both Quick Look extensions, and restarts the Quick Look daemons automatically:
 
 ```zsh
-xattr -rd com.apple.quarantine /Applications/IIQQuickLook.app
-/System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister -f /Applications/IIQQuickLook.app
-pluginkit -a /Applications/IIQQuickLook.app/Contents/PlugIns/IIQThumbnailExtension.appex
-pluginkit -a /Applications/IIQQuickLook.app/Contents/PlugIns/IIQPreviewExtension.appex
-pluginkit -e use -i com.local.IIQQuickLook.ThumbnailExtension
-pluginkit -e use -i com.local.IIQQuickLook.PreviewExtension
-killall -9 com.apple.quicklook.ThumbnailsAgent QuickLookUIService 2>/dev/null || true
+curl -fsSL https://raw.githubusercontent.com/fengk623/IIQQuickLook-macOS/main/scripts/quick-install.sh | zsh
 ```
 
-4. If an already-open Finder window still shows blank icons, **Option-right-click** Finder in the Dock and click **Relaunch**.
-5. You can also double-check the toggles under **System Settings → General → Login Items & Extensions → Quick Look**.
+> Note: The installer deliberately does **not** run `qlmanage -r cache`, so your existing Finder thumbnail cache for normal JPEGs/PNGs won't be wiped. If an already-open Finder window still shows old blank icons, **Option-right-click** Finder in the Dock and click **Relaunch**.
 
-> Note: The commands above deliberately do **not** run `qlmanage -r cache`, so your existing Finder thumbnail cache for normal JPEGs/PNGs won't be wiped.
+### Option 2: Download the Release zip (GUI / one-click)
 
-### Option 2: Build from source
+1. Download `IIQQuickLook-macOS-arm64.zip` from [Releases](https://github.com/fengk623/IIQQuickLook-macOS/releases) and unzip it.
+2. Inside the `IIQQuickLook` folder, either:
+   - Right-click **`Install.command`** → **Open** (one-click install + auto-registration), **or**
+   - Right-click **`IIQQuickLook.app`** → **Open** and click **"Install & Enable"** inside the window (there is also a **"Relaunch Finder"** button right next to it).
+   *(Because this open-source build is ad-hoc signed without a paid Apple Developer certificate, using Right-click → Open once bypasses Gatekeeper.)*
+
+### Option 3: Build from source
 
 Works with standard Xcode Command Line Tools (`clang`):
 
@@ -101,7 +98,13 @@ ZIG=/path/to/zig ./scripts/build.sh
 
 ## Uninstall
 
-Either run `./scripts/uninstall.sh`, or simply drag `/Applications/IIQQuickLook.app` to the Trash.
+One-line uninstall:
+
+```zsh
+curl -fsSL https://raw.githubusercontent.com/fengk623/IIQQuickLook-macOS/main/scripts/quick-uninstall.sh | zsh
+```
+
+Or click **Uninstall** inside `IIQQuickLook.app`, run `Uninstall.command`, or simply drag `/Applications/IIQQuickLook.app` to the Trash.
 
 ## How it works (short notes)
 

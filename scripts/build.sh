@@ -89,7 +89,7 @@ echo "[3/3] Compiling Preview Extension..."
 echo "Signing bundles (ad-hoc, inside-out)..."
 /usr/bin/codesign --force --sign - --entitlements "$ROOT_DIR/Config/Entitlements.plist" "$THUMB_BUNDLE"
 /usr/bin/codesign --force --sign - --entitlements "$ROOT_DIR/Config/Entitlements.plist" "$PREVIEW_BUNDLE"
-/usr/bin/codesign --force --sign - --entitlements "$ROOT_DIR/Config/Entitlements.plist" "$APP_BUNDLE"
+/usr/bin/codesign --force --sign - "$APP_BUNDLE"
 
 /usr/bin/codesign --verify --deep --strict "$APP_BUNDLE"
 echo "Done: $APP_BUNDLE ($(du -sh "$APP_BUNDLE" | awk '{print $1}'))"

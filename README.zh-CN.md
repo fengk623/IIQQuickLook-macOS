@@ -60,28 +60,25 @@
 
 ## 安装方法
 
-### 方式一：直接下载编译好的版本（推荐）
+### 方式一：一行命令一键安装（最省事，无 Gatekeeper 拦截弹窗）
 
-1. 去 [Releases](https://github.com/fengk623/IIQQuickLook-macOS/releases) 下载 `IIQQuickLook-macOS-arm64.zip` 并解压。
-2. 把 `IIQQuickLook.app` 拖进 `/Applications/`（应用程序）文件夹。
-3. 因为没有花钱买苹果开发者证书（本地自签名），在终端粘贴执行一次以下命令解除隔离并注册扩展：
+打开「终端（Terminal）」，复制粘贴下面这一行即可自动下载最新版、装进 `/Applications/` 并注册启用两个扩展：
 
 ```zsh
-xattr -rd com.apple.quarantine /Applications/IIQQuickLook.app
-/System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister -f /Applications/IIQQuickLook.app
-pluginkit -a /Applications/IIQQuickLook.app/Contents/PlugIns/IIQThumbnailExtension.appex
-pluginkit -a /Applications/IIQQuickLook.app/Contents/PlugIns/IIQPreviewExtension.appex
-pluginkit -e use -i com.local.IIQQuickLook.ThumbnailExtension
-pluginkit -e use -i com.local.IIQQuickLook.PreviewExtension
-killall -9 com.apple.quicklook.ThumbnailsAgent QuickLookUIService 2>/dev/null || true
+curl -fsSL https://raw.githubusercontent.com/fengk623/IIQQuickLook-macOS/main/scripts/quick-install.sh | zsh
 ```
 
-4. 如果之前一直开着的访达窗口里还残留空白图标，按住 **`Option (⌥)`** 键右键程序坞里的「访达」→ 点 **「重新开启」** 即可刷新。
-5. 也可以到 **系统设置 → 通用 → 登录项与扩展 → 快速查看（Quick Look）** 里确认两个扩展已勾选开启。
+> 说明：安装脚本刻意**没有**执行 `qlmanage -r cache`，不会清空你系统里原本缓存好的普通 JPG/PNG 缩略图。如果之前开着的访达窗口还留着空白图标，按住 **`Option (⌥)`** 键右键程序坞里的「访达」→ 点 **「重新开启」** 即可刷新。
 
-> 说明：上面的命令刻意**没有**执行 `qlmanage -r cache`，避免把你系统里原本缓存好的普通 JPG/PNG 缩略图全清掉。
+### 方式二：下载 Release 压缩包图形化一键安装
 
-### 方式二：自己从源码编译
+1. 去 [Releases](https://github.com/fengk623/IIQQuickLook-macOS/releases) 下载 `IIQQuickLook-macOS-arm64.zip` 并解压。
+2. 打开解压后的 `IIQQuickLook` 文件夹，任选一种：
+   - **右键**点击 **`Install.command`** → 点 **「打开」**（自动安装并注册启用）；或者
+   - **右键**点击 **`IIQQuickLook.app`** → 点 **「打开」**，在窗口里直接点 **「Install & Enable」**（旁边也有 **「Relaunch Finder」** 按钮可一键刷新访达）。
+   *（因为开源版没有买苹果付费开发者证书，首次用右键→打开即可跳过系统未签名拦截。）*
+
+### 方式三：自己从源码编译
 
 装了 Xcode Command Line Tools 的机器直接跑：
 
@@ -102,7 +99,13 @@ ZIG=/你的路径/zig ./scripts/build.sh
 
 ## 卸载
 
-运行 `./scripts/uninstall.sh`，或者直接把 `/Applications/IIQQuickLook.app` 拖进废纸篓就行。
+一行命令完全卸载：
+
+```zsh
+curl -fsSL https://raw.githubusercontent.com/fengk623/IIQQuickLook-macOS/main/scripts/quick-uninstall.sh | zsh
+```
+
+也可以直接打开 `IIQQuickLook.app` 点 **Uninstall**、运行 `Uninstall.command`，或者把 `/Applications/IIQQuickLook.app` 拖进废纸篓。
 
 ## 实现简记
 

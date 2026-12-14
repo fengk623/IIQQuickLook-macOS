@@ -60,28 +60,25 @@ macOS Sequoia (15) や Tahoe (26) 環境では、Capture One をインストー�
 
 ## インストール方法
 
-### 方法 1：ビルド済みバイナリを使う（簡単）
+### 方法 1：ワンライナーで一括インストール（最も簡単・Gatekeeper 警告なし）
 
-1. [Releases](https://github.com/fengk623/IIQQuickLook-macOS/releases) から `IIQQuickLook-macOS-arm64.zip` をダウンロードして解凍します。
-2. `IIQQuickLook.app` を `/Applications/` フォルダへ移動します。
-3. アドホック署名（Developer ID なし）のため、初回のみターミナルで以下を実行して検疫属性を外し、拡張機能を登録します。
+ターミナルに以下を貼り付けて実行するだけで、最新リリースのダウンロード、`/Applications/` への配置、Quick Look 拡張の登録・有効化まで自動で完了します。
 
 ```zsh
-xattr -rd com.apple.quarantine /Applications/IIQQuickLook.app
-/System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister -f /Applications/IIQQuickLook.app
-pluginkit -a /Applications/IIQQuickLook.app/Contents/PlugIns/IIQThumbnailExtension.appex
-pluginkit -a /Applications/IIQQuickLook.app/Contents/PlugIns/IIQPreviewExtension.appex
-pluginkit -e use -i com.local.IIQQuickLook.ThumbnailExtension
-pluginkit -e use -i com.local.IIQQuickLook.PreviewExtension
-killall -9 com.apple.quicklook.ThumbnailsAgent QuickLookUIService 2>/dev/null || true
+curl -fsSL https://raw.githubusercontent.com/fengk623/IIQQuickLook-macOS/main/scripts/quick-install.sh | zsh
 ```
 
-4. すでに開いていた Finder ウィンドウに古い白アイコンが残っている場合は、Dock の Finder を **Option + 右クリック →「再度開く」** で更新されます。
-5. 念のため **システム設定 → 一般 → ログイン項目と拡張機能 → クイックルック** で 2 つの拡張がオンになっていることも確認できます。
+> 既存の JPEG / PNG サムネイルキャッシュを消さないよう、意図的に `qlmanage -r cache` は実行していません。すでに開いていた Finder ウィンドウに古い白アイコンが残っている場合は、Dock の Finder を **Option + 右クリック →「再度開く」** で更新されます。
 
-> 既存の JPEG / PNG サムネイルキャッシュを消さないよう、上記手順では意図的に `qlmanage -r cache` を実行していません。
+### 方法 2：リリース ZIP からワンクリック導入（GUI / スクリプト）
 
-### 方法 2：ソースからビルドする
+1. [Releases](https://github.com/fengk623/IIQQuickLook-macOS/releases) から `IIQQuickLook-macOS-arm64.zip` をダウンロードして解凍します。
+2. `IIQQuickLook` フォルダ内のいずれかを開きます：
+   - **`Install.command`** を右クリック → **「開く」**（自動でコピー＆拡張登録）
+   - または **`IIQQuickLook.app`** を右クリック → **「開く」** でウィンドウ内の **「Install & Enable」** をクリック（隣の **「Relaunch Finder」** で Finder 再起動もできます）
+   *（有料の Apple Developer 証明書なしのアドホック署名のため、初回のみ右クリック→「開く」で起動してください。）*
+
+### 方法 3：ソースからビルドする
 
 Xcode Command Line Tools（`clang`）が入っている場合：
 
@@ -102,7 +99,13 @@ ZIG=/path/to/zig ./scripts/build.sh
 
 ## アンインストール
 
-`./scripts/uninstall.sh` を実行するか、`/Applications/IIQQuickLook.app` をゴミ箱に入れるだけで完全に削除できます。
+ワンライナーで削除：
+
+```zsh
+curl -fsSL https://raw.githubusercontent.com/fengk623/IIQQuickLook-macOS/main/scripts/quick-uninstall.sh | zsh
+```
+
+または `IIQQuickLook.app` 内の **Uninstall**、`Uninstall.command` の実行、あるいは `/Applications/IIQQuickLook.app` をゴミ箱に入れるだけでも削除できます。
 
 ## 技術メモ
 

@@ -158,6 +158,12 @@ __attribute__((objc_root_class))
 
 @interface NSString : NSObject
 + (instancetype)stringWithUTF8String:(const char *)cString;
+- (const char *)UTF8String;
+@end
+
+@interface NSBundle : NSObject
++ (NSBundle *)mainBundle;
+- (NSString *)bundlePath;
 @end
 
 @interface NSURL : NSObject
@@ -229,6 +235,7 @@ extern UTType *UTTypePNG;
 + (instancetype)labelWithString:(NSString *)stringValue;
 + (instancetype)wrappingLabelWithString:(NSString *)stringValue;
 - (void)setFont:(NSFont *)font;
+- (void)setStringValue:(NSString *)stringValue;
 @end
 
 @interface NSButton : NSView

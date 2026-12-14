@@ -16,13 +16,18 @@ jobs:
 
       - name: Build IIQQuickLook.app (arm64)
         run: |
-          chmod +x scripts/build.sh scripts/install.sh scripts/uninstall.sh
+          chmod +x scripts/build.sh scripts/install.sh scripts/uninstall.sh scripts/quick-install.sh scripts/quick-uninstall.sh scripts/Install.command scripts/Uninstall.command
           ARCH=arm64 ./scripts/build.sh
 
-      - name: Package release zip
+      - name: Package release zip (with one-click installers)
         run: |
-          mkdir -p dist
-          ditto -c -k --sequesterRsrc --keepParent build/IIQQuickLook.app dist/IIQQuickLook-macOS-arm64.zip
+          rm -rf dist stage
+          mkdir -p dist stage/IIQQuickLook
+          cp -R build/IIQQuickLook.app stage/IIQQuickLook/
+          cp scripts/Install.command stage/IIQQuickLook/Install.command
+          cp scripts/Uninstall.command stage/IIQQuickLook/Uninstall.command
+          chmod +x stage/IIQQuickLook/Install.command stage/IIQQuickLook/Uninstall.command
+          ditto -c -k --sequesterRsrc --keepParent stage/IIQQuickLook dist/IIQQuickLook-macOS-arm64.zip
 
       - name: Upload artifact
         uses: actions/upload-artifact@v4
@@ -35,3 +40,4 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           files: dist/IIQQuickLook-macOS-arm64.zip
+          generate_release_notes: true
